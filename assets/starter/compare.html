@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Сейчас / предлагаем</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; font: 15px/1.4 system-ui, sans-serif; color: #1c1c1e; background: #eef1f6; }
+    header { padding: 22px 24px 8px; }
+    h1 { margin: 0; font-size: 24px; letter-spacing: -.4px; }
+    p { margin: 6px 0 0; color: #6b6b70; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 12px 18px 28px; }
+    figure { margin: 0; background: #fff; border-radius: 28px; padding: 14px 14px 18px; }
+    figcaption { display: flex; justify-content: space-between; align-items: center; margin: 0 6px 10px; font-weight: 800; }
+    figcaption a { color: #1c1c1e; font-size: 13px; }
+    iframe { width: 100%; height: min(86vh, 900px); border: 0; background: #f6f4f1; border-radius: 20px; }
+    @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } iframe { height: 780px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Сейчас / предлагаем</h1>
+    <p>Слева текущий поток, справа предложенный. Оба кликаются локально.</p>
+  </header>
+  <div class="grid">
+    <figure>
+      <figcaption>Сейчас <a href="current.html?fresh=1" target="_blank">Открыть</a></figcaption>
+      <iframe title="Текущий поток" src="current.html?embed=1"></iframe>
+    </figure>
+    <figure>
+      <figcaption>Предлагаем <a href="index.html" target="_blank">Открыть</a></figcaption>
+      <iframe title="Предложенный поток" src="index.html?embed=1"></iframe>
+    </figure>
+  </div>
+</body>
+</html>

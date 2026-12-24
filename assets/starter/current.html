@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f6f4f1">
+  <title>Прототип</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="device">
+    <div class="phone">
+      <div class="status" aria-hidden="true">
+        <span>9:41</span><i></i>
+        <svg width="73" height="14" viewBox="0 0 73 14" fill="currentColor">
+          <path d="M1 9h3v4H1zm4.5-2h3v6h-3zM10 4h3v9h-3zm4.5-3h3v12h-3z"/>
+          <path d="M24 4q8-7 16 0l-2 2q-6-5-12 0zm3 3q5-4.5 10 0l-2 2q-3-2.5-6 0zm3 3q2-2 4 0l-2 3z"/>
+          <rect x="46" y="1.5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".55"/>
+          <rect x="48" y="3.5" width="19" height="7" rx="1.8"/><path d="M71 5v4q3-2 0-4" opacity=".6"/>
+        </svg>
+      </div>
+      <button class="more" type="button" data-more aria-label="Служебное меню">···</button>
+      <main id="app" tabindex="-1"></main>
+      <dialog id="tools" aria-labelledby="tools-title">
+        <form method="dialog">
+          <h2 id="tools-title">Прототип</h2>
+          <p>Служебные действия показа. В продукте этого меню нет.</p>
+          <button class="primary" type="submit" data-reset>Сбросить сценарий</button>
+          <button class="secondary" type="submit">Закрыть</button>
+        </form>
+      </dialog>
+      <div role="status" id="toast" hidden></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
