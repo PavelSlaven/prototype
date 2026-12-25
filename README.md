@@ -39,3 +39,18 @@ git clone https://github.com/kamiraider/prototype.git .cursor/skills/prototype
 - `references/critics.md` — независимые критики: кого звать, задание, круги, когда остановиться
 - `references/style.md` — стиль прототипа: образ, проба, одна рука, люди, несколько вариантов
 - `assets/starter/` — каркас: рамка телефона, меню сброса, сравнение двух колонок
+- `claude/` — отдельная версия для Claude Code, полный навык со своим каркасом
+
+## Версия для Claude Code
+
+В папке `claude/` тот же навык, но шире: три вида сцены (игра или программа для компьютера, сайт, телефон), окна поверх экрана, горячие клавиши, `references/game-ui.md` для интерфейса игр, скрипты локального просмотра и сборки в один файл (Windows PowerShell).
+
+Установка: скопировать папку `claude` в навыки Claude Code под именем `prototype`.
+
+```powershell
+git clone https://github.com/PavelSlaven/prototype.git
+New-Item -ItemType Directory -Force "$HOME/.claude/skills" | Out-Null
+Copy-Item -Recurse prototype/claude "$HOME/.claude/skills/prototype"
+```
+
+Вызов: `/prototype` или просьба словами. Если папка `prototype` в навыках уже есть, сначала уберите её: иначе новая ляжет внутрь старой.

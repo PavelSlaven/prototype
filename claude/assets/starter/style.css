@@ -1,0 +1,183 @@
+:root {
+  font: 16px/1.45 system-ui, sans-serif;
+  color: #1c1c1e;
+  --paper: #f6f4f1;
+  --ink: #1c1c1e;
+  --muted: #6b6b70;
+  --line: #e4e0da;
+  --accent: #1c1c1e;
+}
+* { box-sizing: border-box; }
+body, h1, h2, h3, p { margin: 0; }
+body {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+  --top: env(safe-area-inset-top, 0px);
+  --bottom: max(20px, env(safe-area-inset-bottom));
+  --pad: 20px;
+  --head: 56px;
+}
+.device, .stage, main { height: 100%; position: relative; }
+/* contain держит position: fixed внутри сцены, container-type даёт cqw и cqh вместо vw и vh. */
+.stage { overflow: hidden; background: var(--paper); isolation: isolate; contain: layout; container-type: size; }
+.status { display: none; }
+main { outline: none; overflow: auto; scrollbar-width: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #5b7cfa; outline-offset: 2px; }
+
+/* Заготовки экранов: менять под продукт. */
+.page {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--top) + var(--head)) var(--pad) var(--bottom);
+  gap: 16px;
+}
+.page h1 { font-size: 28px; line-height: 1.15; letter-spacing: -.03em; }
+.page p, .panel p { color: var(--muted); }
+.stack { display: flex; flex-direction: column; gap: 10px; margin-top: auto; }
+.primary, .secondary {
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: 14px;
+  border: 0;
+  font-weight: 700;
+}
+.primary { background: var(--accent); color: #fff; }
+.secondary { background: #fff; border: 1px solid var(--line); }
+.card, .panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+}
+.field { display: grid; gap: 6px; font-weight: 600; }
+.field input, .field select, .field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  font-weight: 400;
+}
+.layer { position: fixed; inset: 0; z-index: 4; display: grid; place-items: center; padding: 20px; background: #12121280; }
+.panel { display: grid; gap: 14px; width: min(100%, 420px); padding: 24px; }
+#toast {
+  position: absolute;
+  left: 50%;
+  bottom: var(--bottom);
+  transform: translateX(-50%);
+  width: min(90%, 420px);
+  padding: 14px;
+  border-radius: 14px;
+  background: #252631;
+  color: #fff;
+  text-align: center;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Служебное меню показа. */
+.more {
+  position: fixed;
+  top: calc(var(--top) + 8px);
+  right: 12px;
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffffcc;
+  color: #1c1c1e;
+  font: 700 18px/1 system-ui, sans-serif;
+}
+dialog { width: min(92%, 340px); max-height: 90%; border: 0; border-radius: 20px; padding: 22px; }
+dialog::backdrop { background: #12121280; }
+dialog form, #demo { display: flex; flex-direction: column; gap: 10px; }
+#demo:empty { display: none; }
+dialog p { color: var(--muted); font-size: 14px; }
+body:not([data-stage="screen"]) [data-full] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* page: сайт во всё окно. */
+body[data-stage="page"] { --head: 64px; --pad: 32px; --bottom: 48px; }
+body[data-stage="page"] .page { max-width: 1120px; margin-inline: auto; }
+body[data-stage="page"] .more { top: auto; bottom: 16px; right: 16px; box-shadow: 0 2px 12px #0003; }
+body:not([data-stage="phone"]) .stack { flex-direction: row; margin-top: 8px; }
+
+/* phone и screen: сцена своего размера, масштаб считает fit(). */
+.framed .device {
+  position: absolute;
+  top: calc(50% + var(--bar) / 2);
+  left: 50%;
+  width: var(--w);
+  height: var(--h);
+  transform: translate(-50%, -50%) scale(var(--scale));
+}
+
+/* screen: игра или программа. Размеры внутри — в пикселях сцены data-size. */
+body[data-stage="screen"] { background: #0c0c0e; --head: 64px; --pad: 64px; --bottom: 64px; }
+body[data-stage="screen"] .stage { font-size: 20px; }
+body[data-stage="screen"] .more { top: 2px; background: #ffffff26; color: #fff; }
+:root:fullscreen .more { display: none; }
+
+/* phone: рамка телефона. */
+.framed body[data-stage="phone"] { background: #e8e4de; --top: 48px; --bottom: 32px; --head: 20px; }
+.framed body[data-stage="phone"].embed { background: transparent; }
+.framed body[data-stage="phone"] .more {
+  top: calc(50% - var(--h) * var(--scale) / 2 + 8px);
+  left: calc(50% + var(--w) * var(--scale) / 2 + 10px);
+}
+/* Меню открывается поверх страницы, поэтому масштаб рамки задаём ему отдельно. */
+.framed body[data-stage="phone"] dialog { transform: scale(var(--scale)); }
+.framed body[data-stage="phone"] .device {
+  padding: 10px;
+  border-radius: 63px;
+  background: #0a0a0b;
+  box-shadow: inset 0 0 0 1px #3f3e3c, inset 0 0 0 3px #777472, inset 0 0 0 4px #171617, 0 34px 70px -15px #39210e47;
+}
+.framed body[data-stage="phone"] .stage { border-radius: 53px; }
+.framed body[data-stage="phone"] .status {
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: absolute;
+  inset: 0 0 auto;
+  height: 49px;
+  z-index: 3;
+  padding: 4px 29px 0 49px;
+  font: 700 16px Arial, sans-serif;
+  color: #131315;
+  background: var(--paper);
+}
+.status i {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 116px;
+  height: 33px;
+  border-radius: 30px;
+  background: #000;
+}
+.framed body[data-stage="phone"] .stage::after {
+  content: "";
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 132px;
+  height: 5px;
+  border-radius: 4px;
+  background: #141416;
+  z-index: 6;
+  pointer-events: none;
+}

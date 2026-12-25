@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Сейчас / предлагаем</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; font: 15px/1.4 system-ui, sans-serif; color: #1c1c1e; background: #eef1f6; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; padding: 22px 24px 8px; }
+    h1 { margin: 0; font-size: 24px; letter-spacing: -.4px; }
+    p { margin: 6px 0 0; color: #6b6b70; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 12px 18px 28px; }
+    figure { margin: 0; background: #fff; border-radius: 28px; padding: 14px 14px 18px; }
+    figcaption { display: flex; justify-content: space-between; align-items: center; margin: 0 6px 10px; font-weight: 800; }
+    figcaption a { color: #1c1c1e; font-size: 13px; }
+    iframe { display: block; width: 100%; height: clamp(560px, calc(100vh - 200px), 900px); border: 0; background: #f6f4f1; border-radius: 20px; }
+    @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } iframe { height: 780px; } }
+
+    /* data-layout="switch": широким экранам тесно в двух колонках, поэтому показываем их по очереди. */
+    nav { display: none; gap: 4px; padding: 4px; border-radius: 14px; background: #dde2ea; }
+    nav button { min-height: 40px; padding: 0 20px; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+    nav button[aria-pressed="true"] { background: #fff; }
+    [data-layout="switch"] nav { display: flex; }
+    [data-layout="switch"] .grid { grid-template-columns: 1fr; padding: 6px 18px 16px; }
+    [data-layout="switch"] figure { grid-area: 1 / 1; visibility: hidden; padding: 10px; border-radius: 18px; }
+    [data-layout="switch"] figure.on { visibility: visible; }
+    [data-layout="switch"] iframe { height: max(420px, calc(100vh - 166px)); border-radius: 10px; background: #0c0c0e; }
+  </style>
+</head>
+<!-- data-layout: columns для телефона, switch для сайтов, программ и игр. -->
+<body data-layout="columns">
+  <header>
+    <div>
+      <h1>Сейчас / предлагаем</h1>
+      <p>Текущий поток и предложенный. Оба кликаются локально.</p>
+    </div>
+    <nav aria-label="Вариант">
+      <button type="button" aria-pressed="false">Сейчас</button>
+      <button type="button" aria-pressed="true">Предлагаем</button>
+    </nav>
+  </header>
+  <div class="grid">
+    <figure>
+      <figcaption>Сейчас <a href="current.html?fresh=1" target="_blank">Открыть</a></figcaption>
+      <iframe title="Текущий поток" src="current.html?embed=1&amp;fresh=1" allowfullscreen></iframe>
+    </figure>
+    <figure class="on">
+      <figcaption>Предлагаем <a href="index.html?fresh=1" target="_blank">Открыть</a></figcaption>
+      <iframe title="Предложенный поток" src="index.html?embed=1&amp;fresh=1" allowfullscreen></iframe>
+    </figure>
+  </div>
+  <script>
+    const tabs = [...document.querySelectorAll('nav button')];
+    const figures = [...document.querySelectorAll('figure')];
+    tabs.forEach((tab, i) => tab.addEventListener('click', () => {
+      tabs.forEach((t, n) => t.setAttribute('aria-pressed', n === i));
+      figures.forEach((f, n) => f.classList.toggle('on', n === i));
+      figures[i].querySelector('iframe').contentWindow.focus(); // клавиши должны уходить в открытый вариант
+    }));
+  </script>
+</body>
+</html>
