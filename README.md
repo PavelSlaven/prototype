@@ -27,6 +27,7 @@ git clone https://github.com/kamiraider/prototype.git .cursor/skills/prototype
 - «собери прототип онбординга на html»
 - «локально покажи мобильную версию лендинга»
 - «сравни текущий и новый поток»
+- «сделай два стиля и покажи их критикам, порог 8 из 10»
 
 Агент читает `SKILL.md`, копирует каркас из `assets/starter/` и поднимает превью на `http://127.0.0.1:<порт>/`.
 
@@ -35,4 +36,6 @@ git clone https://github.com/kamiraider/prototype.git .cursor/skills/prototype
 ## Состав
 
 - `SKILL.md` — правила сборки и проверки
+- `references/critics.md` — независимые критики: кого звать, задание, круги, когда остановиться
+- `references/style.md` — стиль прототипа: образ, проба, одна рука, люди, несколько вариантов
 - `assets/starter/` — каркас: рамка телефона, меню сброса, сравнение двух колонок
